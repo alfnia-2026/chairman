@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج التوجيه الاستراتيجي المختصر لرئيس مجلس الإدارة — برنامج انطلاقة الفنية 4.9.90</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .brand strong { color: var(--primary); font-size: 1rem; display: block; }
+    .brand span { color: var(--muted); font-size: 0.78rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, textarea, select { font-family: inherit; font-size: 0.9rem; }
+    button.btn {
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.btn:hover { background: #f8fafc; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.soft { background: var(--primary-light); color: var(--primary); border-color: #bfdbfe; }
+    button.accent { background: #f0fdfa; color: var(--accent); border-color: #99f6e4; }
+    .container { max-width: 980px; margin: 22px auto 64px; padding: 0 16px; }
+    .sheet {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 16px; padding: 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .header-box {
+      border-bottom: 3px solid var(--primary); padding-bottom: 14px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end;
+    }
+    .header-box h1 { margin: 0; font-size: 1.28rem; color: var(--primary); }
+    .badge {
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .meta-note {
+      background: #f8fafc; border-right: 4px solid var(--primary);
+      padding: 12px 14px; border-radius: 8px; font-size: 0.88rem; color: var(--muted); margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.88rem; }
+    input[type="text"], input[type="date"], input[type="number"], textarea {
+      border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; background: #fff;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    h2 {
+      margin: 24px 0 10px; padding: 7px 12px; background: var(--primary-light);
+      border-right: 4px solid var(--primary); border-radius: 6px; color: var(--primary); font-size: 1.03rem;
+    }
+    .q-desc { color: var(--muted); font-size: 0.88rem; margin: 0 0 10px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .opt {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #fff; cursor: pointer; font-size: 0.88rem;
+    }
+    .opt.active { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .prio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .prio-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: #fafbfc; font-size: 0.86rem;
+    }
+    .prio-item label { display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; }
+    .prio-rank {
+      width: 58px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; text-align: center; font-weight: 700;
+    }
+    .axis-box {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; background: #fafbfc; margin-bottom: 12px;
+    }
+    .axis-box strong { display: block; color: var(--primary); font-size: 0.92rem; margin-bottom: 8px; }
+    .inline-input { margin-top: 8px; max-width: 440px; }
+    .coordinator-note {
+      margin-top: 18px; background: #fffbeb; border: 1px solid #fde68a; border-right: 4px solid var(--warn);
+      border-radius: 10px; padding: 12px 14px; font-size: 0.86rem; color: #78350f;
+    }
+    .summary-card {
+      margin-top: 20px; border: 1px solid #99f6e4; background: #f0fdfa;
+      border-radius: 12px; padding: 16px; display: none;
+    }
+    .summary-card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1rem; }
+    .summary-list { margin: 0; padding-right: 18px; font-size: 0.9rem; }
+    .status-box { margin-top: 14px; padding: 12px 16px; border-radius: 10px; display: none; font-size: 0.9rem; font-weight: 600; }
+    .status-box.ok { display: block; background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
+    .status-box.err { display: block; background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
+    .counter { font-size: 0.82rem; font-weight: 700; color: var(--warn); margin-bottom: 8px; }
+    @media print { .topbar, .no-print { display: none !important; } .sheet { border: none; box-shadow: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <strong>التوجيه الاستراتيجي لرئيس مجلس الإدارة — برنامج انطلاقة الفنية 4.9.90</strong>
+      <span>5–7 دقائق • إشعار إلى: mariam90mohammed90@gmail.com</span>
+    </div>
+    <div class="actions">
+      <button class="btn soft" onclick="runSimulation()">محاكاة سريعة</button>
+      <button class="btn accent" onclick="toggleSummary()">ملخص التوجيه</button>
+      <button class="btn" onclick="window.print()">طباعة / PDF</button>
+      <button class="btn primary" onclick="submitForm()">إرسال النموذج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sheet">
+      <div class="header-box">
+        <div>
+          <div style="font-size:0.84rem;color:var(--muted);font-weight:600;">برنامج انطلاقة الفنية 4.9.90</div>
+          <h1>نموذج التوجيه الاستراتيجي المختصر لرئيس مجلس الإدارة</h1>
+        </div>
+        <span class="badge">توجيه استراتيجي</span>
+      </div>
+
+      <div class="meta-note">
+        <strong>الغرض:</strong> الحصول على التوجيهات والقرارات الاستراتيجية التي يحتاجها البرنامج، دون الدخول في تفاصيل التشغيل اليومي أو تقييم أداء الإدارات بنداً ببند.
+        <br><strong>الوقت المتوقع:</strong> 5–7 دقائق | <strong>طريقة الإجابة:</strong> اختيار سريع أو عبارة مختصرة.
+      </div>
+
+      <div class="grid-2">
+        <label class="field">اسم رئيس مجلس الإدارة
+          <input type="text" data-key="chairmanName" placeholder="أدخل الاسم الكامل" />
+        </label>
+        <label class="field">التاريخ
+          <input type="date" data-key="evalDate" />
+        </label>
+      </div>
+
+      <h2>1. التقييم العام</h2>
+      <p class="q-desc">كيف تصفون الوضع العام للشركة من منظوركم؟ اختر إجابة واحدة.</p>
+      <div class="opts" id="overallOpts"></div>
+
+      <h2>2. الأولويات الاستراتيجية</h2>
+      <p class="q-desc">ما أهم ثلاثة مجالات ترون أن يركز عليها البرنامج؟ ضعوا (1) أمام الأولوية الأعلى، ويمكن اختيار ثلاثة فقط.</p>
+      <div class="counter" id="prioCounter">المحدد: 0 من 3 أولويات</div>
+      <div class="prio-grid" id="prioGrid"></div>
+      <div class="inline-input">
+        <label class="field">أخرى (توضيح إضافي)
+          <input type="text" data-key="prioOther" placeholder="أدخل مجالاً استراتيجياً إضافياً..." />
+        </label>
+      </div>
+
+      <h2>3. النتيجة الأهم خلال أول 90 يوماً</h2>
+      <p class="q-desc">ما التغيير الملموس الذي ترغبون في رؤيته بنهاية أول 90 يوماً؟</p>
+      <textarea data-key="result90Days" placeholder="اكتب التغيير الملموس المتوقع بنهاية أول 90 يوماً..."></textarea>
+
+      <h2>4. التوجيه بشأن أسلوب الإدارة والمتابعة</h2>
+      <p class="q-desc">اختاروا ما ترونه مناسباً.</p>
+      <div id="axesContainer"></div>
+
+      <h2>5. ما يحتاجه البرنامج منكم</h2>
+      <p class="q-desc">يرجى تحديد ما يلزم، ويمكن اختيار أكثر من إجابة.</p>
+      <div class="opts" id="needsOpts"></div>
+
+      <h2>6. توجيه أو قرار إضافي (اختياري)</h2>
+      <textarea data-key="extraDirective" placeholder="أضف أي توجيه أو قرار استراتيجي إضافي..."></textarea>
+
+      <div style="margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;">
+        <label class="opt" style="border:none;background:transparent;padding:0 0 12px;">
+          <input type="checkbox" data-key="approveTerms" />
+          <span>أوافق على اعتماد هذه التوجيهات كمدخل لتحديد أولويات البرنامج، على أن تعرض الخطط والمبادرات التفصيلية للاعتماد وفق الإجراءات المعتمدة.</span>
+        </label>
+        <div class="grid-2" style="margin-bottom:0;">
+          <label class="field">اسم / توقيع رئيس مجلس الإدارة
+            <input type="text" data-key="signature" />
+          </label>
+          <label class="field">التاريخ
+            <input type="date" data-key="signDate" />
+          </label>
+        </div>
+      </div>
+
+      <div class="coordinator-note">
+        <strong>ملاحظة للمنسق:</strong> يجوز قراءة البنود وتسجيل الاختيارات نيابةً عن رئيس مجلس الإدارة، ثم مراجعتها معه للتأكيد. لا يتضمن هذا النموذج تقييماً تفصيلياً للإدارات؛ إذ يتم ذلك من خلال تقييمات مختصي المحاور والبيانات التشغيلية.
+      </div>
+
+      <div id="summaryCard" class="summary-card">
+        <h3>ملخص التوجيه الاستراتيجي</h3>
+        <ul class="summary-list" id="summaryList"></ul>
+      </div>
+
+      <div id="statusBox" class="status-box"></div>
+    </div>
+  </main>
+
+  <script>
+    const APPS_URL = "https://script.google.com/macros/s/AKfycbymTYl1BXu6HDD8QVAREAm_6i2vK-cNjzfj4Crr-0ae8AXnjRDC4P7MZfxxbjWlFi_U/exec";
+    const TARGET_EMAIL = "mariam90mohammed90@gmail.com";
+    const STORAGE_KEY = "intilaqa_chairman_strategic_v1";
+
+    const OVERALL_OPTIONS = [
+      "مطمئن ومستقر",
+      "مقبول ويحتاج إلى تحسين",
+      "توجد تحديات جوهرية تتطلب تدخلاً",
+      "لا أرغب في التقييم حالياً"
+    ];
+
+    const PRIORITY_AREAS = [
+      "الحوكمة والهيكل والصلاحيات",
+      "الإدارة المالية والسيولة والتكاليف",
+      "الموارد البشرية والقيادات",
+      "التحول الرقمي والتقارير ونظام أودو",
+      "المبيعات والنمو والتوسع السوقي",
+      "التسويق والعلامة التجارية",
+      "الإنتاج والجودة والصيانة",
+      "المشتريات والمخزون واللوجستيات",
+      "أخرى"
+    ];
+
+    const AXES = [
+      { key: "delegation", title: "تفويض الإدارة اليومية", type: "radio", opts: [
+        "تفويض الإدارة التنفيذية ضمن صلاحيات معتمدة",
+        "الاحتفاظ بالقرارات الجوهرية مع تفويض التشغيل اليومي",
+        "يحتاج إلى مراجعة الهيكل والصلاحيات"
+      ]},
+      { key: "followup", title: "المتابعة التي تفضلونها", type: "checkbox", opts: [
+        "تقرير أسبوعي مختصر",
+        "تقرير شهري",
+        "لوحة مؤشرات تنفيذية",
+        "اجتماع دوري"
+      ]},
+      { key: "focus", title: "أهم ما ترغبون بمتابعته", type: "checkbox", opts: [
+        "الأداء والنتائج",
+        "السيولة والربحية",
+        "المبيعات",
+        "الإنتاج والجودة",
+        "المخزون",
+        "تقدم البرنامج"
+      ]}
+    ];
+
+    const NEEDS_OPTIONS = [
+      "اعتماد أولويات البرنامج",
+      "دعم تفويض الصلاحيات",
+      "تسهيل الوصول إلى البيانات",
+      "حسم التعارضات بين الإدارات"
+    ];
+
+    function render() {
+      document.getElementById("overallOpts").innerHTML = OVERALL_OPTIONS.map(o => `
+        <label class="opt" data-opt-wrap>
+          <input type="radio" name="overall" value="${o}" data-key="overall" />
+          <span>${o}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("prioGrid").innerHTML = PRIORITY_AREAS.map((area, i) => `
+        <div class="prio-item">
+          <label>
+            <input type="checkbox" class="prio-cb" data-idx="${i}" value="${area}" />
+            <span>${area}</span>
+          </label>
+          <input type="number" class="prio-rank" min="1" max="3" placeholder="1-3" data-rank-idx="${i}" disabled />
+        </div>
+      `).join("");
+
+      document.getElementById("axesContainer").innerHTML = AXES.map(ax => `
+        <div class="axis-box">
+          <strong>${ax.title}</strong>
+          <div class="opts">
+            ${ax.opts.map(op => `
+              <label class="opt" data-opt-wrap>
+                <input type="${ax.type}" name="axis_${ax.key}" value="${op}" data-axis="${ax.key}" />
+                <span>${op}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("needsOpts").innerHTML = NEEDS_OPTIONS.map(n => `
+        <label class="opt" data-opt-wrap>
+          <input type="checkbox" class="need-cb" value="${n}" />
+          <span>${n}</span>
+        </label>
+      `).join("");
+
+      bind();
+      restore();
+      updatePrioUI();
+      updateActiveStyles();
+    }
+
+    function updatePrioUI() {
+      const cbs = [...document.querySelectorAll(".prio-cb")];
+      const checked = cbs.filter(c => c.checked);
+      if (checked.length > 3) {
+        checked[checked.length - 1].checked = false;
+        showStatus("يمكن اختيار ثلاثة مجالات استراتيجية كحد أقصى.", "err");
+      }
+      const activeCbs = [...document.querySelectorAll(".prio-cb")].filter(c => c.checked);
+      document.getElementById("prioCounter").textContent = `المحدد: ${activeCbs.length} من 3 أولويات`;
+
+      cbs.forEach(cb => {
+        const rankInput = document.querySelector(`.prio-rank[data-rank-idx="${cb.dataset.idx}"]`);
+        rankInput.disabled = !cb.checked;
+        if (!cb.checked) rankInput.value = "";
+      });
+    }
+
+    function updateActiveStyles() {
+      document.querySelectorAll("[data-opt-wrap]").forEach(wrap => {
+        const inp = wrap.querySelector("input");
+        wrap.classList.toggle("active", Boolean(inp && inp.checked));
+      });
+    }
+
+    function collect() {
+      const priorities = [...document.querySelectorAll(".prio-cb")]
+        .filter(cb => cb.checked)
+        .map(cb => {
+          const rank = document.querySelector(`.prio-rank[data-rank-idx="${cb.dataset.idx}"]`)?.value || "";
+          return { area: cb.value, rank };
+        });
+
+      const axes = {};
+      AXES.forEach(ax => {
+        const inputs = [...document.querySelectorAll(`[data-axis="${ax.key}"]:checked`)];
+        axes[ax.key] = ax.type === "radio" ? (inputs[0]?.value || "") : inputs.map(i => i.value);
+      });
+
+      const needs = [...document.querySelectorAll(".need-cb:checked")].map(i => i.value);
+
+      const fields = {};
+      document.querySelectorAll("[data-key]").forEach(el => {
+        if (el.type === "radio") { if (el.checked) fields[el.dataset.key] = el.value; }
+        else if (el.type === "checkbox") { fields[el.dataset.key] = el.checked; }
+        else fields[el.dataset.key] = el.value;
+      });
+
+      return {
+        program: "انطلاقة الفنية 4.9.90",
+        departmentKey: "board_chairman_strategic",
+        departmentName: "التوجيه الاستراتيجي لرئيس مجلس الإدارة",
+        targetEmail: TARGET_EMAIL,
+        submittedAt: new Date().toISOString(),
+        data: { ...fields, priorities, axes, needs }
+      };
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect().data));
+    }
+
+    function restore() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!saved) return;
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const k = el.dataset.key;
+        if (el.type === "radio") el.checked = saved[k] === el.value;
+        else if (el.type === "checkbox") el.checked = Boolean(saved[k]);
+        else if (saved[k] !== undefined) el.value = saved[k];
+      });
+      if (Array.isArray(saved.priorities)) {
+        saved.priorities.forEach(p => {
+          const cb = [...document.querySelectorAll(".prio-cb")].find(x => x.value === p.area);
+          if (cb) {
+            cb.checked = true;
+            const rank = document.querySelector(`.prio-rank[data-rank-idx="${cb.dataset.idx}"]`);
+            if (rank) rank.value = p.rank || "";
+          }
+        });
+      }
+      if (saved.axes) {
+        Object.entries(saved.axes).forEach(([k, val]) => {
+          const arr = Array.isArray(val) ? val : [val];
+          document.querySelectorAll(`[data-axis="${k}"]`).forEach(inp => {
+            inp.checked = arr.includes(inp.value);
+          });
+        });
+      }
+      if (Array.isArray(saved.needs)) {
+        document.querySelectorAll(".need-cb").forEach(inp => {
+          inp.checked = saved.needs.includes(inp.value);
+        });
+      }
+    }
+
+    function bind() {
+      document.querySelectorAll("input, textarea").forEach(el => {
+        el.addEventListener("change", () => {
+          updatePrioUI();
+          updateActiveStyles();
+          persist();
+        });
+        el.addEventListener("input", persist);
+      });
+    }
+
+    function runSimulation() {
+      document.querySelector('[data-key="chairmanName"]').value = "سليمان محمد الزوي (محاكاة)";
+      document.querySelector('[data-key="evalDate"]').value = "2026-12-23";
+      const overall = [...document.querySelectorAll('input[name="overall"]')].find(r => r.value === "مقبول ويحتاج إلى تحسين");
+      if (overall) overall.checked = true;
+
+      document.querySelectorAll(".prio-cb").forEach(cb => { cb.checked = false; });
+      const samplePrios = [
+        { area: "الحوكمة والهيكل والصلاحيات", rank: "1" },
+        { area: "التحول الرقمي والتقارير ونظام أودو", rank: "2" },
+        { area: "الإدارة المالية والسيولة والتكاليف", rank: "3" }
+      ];
+      samplePrios.forEach(p => {
+        const cb = [...document.querySelectorAll(".prio-cb")].find(x => x.value === p.area);
+        if (cb) {
+          cb.checked = true;
+          const rank = document.querySelector(`.prio-rank[data-rank-idx="${cb.dataset.idx}"]`);
+          if (rank) rank.value = p.rank;
+        }
+      });
+
+      document.querySelector('[data-key="result90Days"]').value = "اعتماد مصفوفة الصلاحيات والهيكل التنظيمي، وتفعيل لوحة مؤشرات تنفيذية مرتبطة بنظام أودو.";
+      document.querySelectorAll('[data-axis="delegation"]').forEach(i => i.checked = i.value === "الاحتفاظ بالقرارات الجوهرية مع تفويض التشغيل اليومي");
+      document.querySelectorAll('[data-axis="followup"]').forEach(i => i.checked = ["لوحة مؤشرات تنفيذية", "اجتماع دوري"].includes(i.value));
+      document.querySelectorAll('[data-axis="focus"]').forEach(i => i.checked = ["الأداء والنتائج", "السيولة والربحية", "تقدم البرنامج"].includes(i.value));
+      document.querySelectorAll(".need-cb").forEach(i => i.checked = ["اعتماد أولويات البرنامج", "دعم تفويض الصلاحيات"].includes(i.value));
+      document.querySelector('[data-key="extraDirective"]').value = "الالتزام بمواعيد إقفال التقارير الشهرية وتوحيد المرجعية الرقمية.";
+      document.querySelector('[data-key="approveTerms"]').checked = true;
+      document.querySelector('[data-key="signature"]').value = "رئيس مجلس الإدارة (محاكاة)";
+      document.querySelector('[data-key="signDate"]').value = "2026-12-23";
+
+      updatePrioUI();
+      updateActiveStyles();
+      persist();
+      renderSummary(true);
+      showStatus("تمت تعبئة نموذج التوجيه الاستراتيجي بالمحاكاة بنجاح.", "ok");
+    }
+
+    function renderSummary(forceShow = false) {
+      const p = collect().data;
+      const card = document.getElementById("summaryCard");
+      const list = document.getElementById("summaryList");
+      const prioText = p.priorities.map(x => `${x.rank ? `[${x.rank}] ` : ""}${x.area}`).join("، ") || "غير محدد";
+      list.innerHTML = `
+        <li><strong>التقييم العام:</strong> ${p.overall || "غير محدد"}</li>
+        <li><strong>الأولويات الثلاث:</strong> ${prioText}</li>
+        <li><strong>تفويض الإدارة:</strong> ${p.axes?.delegation || "غير محدد"}</li>
+        <li><strong>أسلوب المتابعة:</strong> ${(p.axes?.followup || []).join("، ") || "غير محدد"}</li>
+        <li><strong>نتيجة 90 يوماً:</strong> ${p.result90Days || "غير محدد"}</li>
+      `;
+      if (forceShow) card.style.display = "block";
+      else card.style.display = card.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleSummary() { renderSummary(); }
+
+    function showStatus(msg, type) {
+      const b = document.getElementById("statusBox");
+      b.textContent = msg;
+      b.className = "status-box " + type;
+    }
+
+    async function submitForm() {
+      const payload = collect();
+      if (!payload.data.chairmanName?.trim()) {
+        showStatus("يرجى إدخال اسم رئيس مجلس الإدارة قبل الإرسال.", "err");
+        return;
+      }
+      try {
+        showStatus("جاري إرسال التوجيه الاستراتيجي إلى Google Sheets والبريد الإلكتروني...", "ok");
+        await fetch(APPS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showStatus("تم إرسال نموذج التوجيه الاستراتيجي بنجاح إلى Google Sheets وإشعار إلى: " + TARGET_EMAIL, "ok");
+      } catch (e) {
+        showStatus("تعذر الإرسال: " + e.message, "err");
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
